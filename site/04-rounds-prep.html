@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI for Nurses — Preparing for Rounds | Asdale Dynamics, LLC</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { margin-top: 0; font-size: 1.75rem; }
+  h2 { margin-top: 2rem; font-size: 1.25rem; }
+  disclaimer { background: #fff3cd; border-left: 5px solid #ffc107; padding: 1rem; margin: 1rem 0; border-radius: 4px; font-size: 0.9rem; color: #856404; }
+  a { color: #0d47a1; text-decoration: underline; }
+  a:hover { color: #0b3a88; }
+  .nav-links a { margin-right: 1rem; color: #666; text-decoration: none; }
+  .nav-links a:hover { color: #0d47a1; }
+  .prompt-box { background: #f8f9fa; border: 1px solid #e2e6ea; padding: 1rem; border-radius: 6px; margin: 1rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  th, td { padding: 0.5rem 0.75rem; border: 1px solid #ddd; }
+  th { background: #f5f5f5; }
+</style>
+</head>
+<body>
+
+<nav class="nav-links">
+  <a href="index.html">Home</a>
+  <a href="01-getting-started.html">Getting Started</a>
+  <a href="02-shift-notes.html">Shift Notes</a>
+  <a href="03-patient-teaching.html">Patient Teaching</a>
+  <a href="04-rounds-prep.html">Rounds Prep</a>
+  <a href="05-protocol-review.html">Protocol Review</a>
+  <a href="templates.html">Templates</a>
+</nav>
+
+<h1>Preparing for Rounds</h1>
+
+<div class="disclaimer">
+  <strong>Education only &mdash; not medical advice.</strong> AI tools can make mistakes. Never enter real patient names, birthdates, medical record numbers, or other identifying information into any AI tool. Verify every medication, dose, lab value, and clinical step against your facility's MAR, chart, and protocols. You are responsible for all documentation and patient-care decisions.
+</div>
+
+<h2>What a good rounds prep sheet includes</h2>
+<ul>
+  <li>Patient label, age, admission reason, day of stay</li>
+  <li>Code status and isolation</li>
+  <li>Current vitals trend (last 24 hours)</li>
+  <li>Key labs and imaging (pending and recent)</li>
+  <li>Active medications (especially changes)</li>
+  <li>Lines, drains, devices</li>
+  <li>Your top 2-3 concerns or questions for the team</li>
+</ul>
+
+<h2>The master prompt for rounds prep</h2>
+<div class="prompt-box">
+You are helping a registered nurse prepare for interdisciplinary rounds.
+Rules:
+- Education only, no medical advice.
+- Output a concise, scannable prep sheet (max 1 page).
+- Use tables or bullet points, not paragraphs.
+- Flag any medication doses, lab values, or clinical recommendations with [VERIFY against chart].
+- Include a "Questions for the team" section.
+- Remind me to remove all patient identifiers before printing.
+- Plain English, no jargon unless it's standard unit terminology.
+
+Patient details (all fake):
+- Label: [Patient A]
+- Age: [68]
+- Admission: [COPD exacerbation, Day 4]
+- Code status: [Full code]
+- Isolation: [Contact]
+- Vitals trend 24h: [T 37.2-37.8, HR 88-102, RR 18-24, SpO2 92-95% on 3L NC, BP 130s/70s]
+- Key labs: [WBC 11.2 (down from 14.5), BNP 450, BMP pending 0600]
+- Imaging: [CXR 0600: improved infiltrates]
+- Med changes: [Started ceftriaxone + azithromycin Day 1, switched to PO Day 3, scheduled Lasix 20mg IV daily]
+- Lines/devices: [PIV left AC, O2 3L NC, sequential compression devices]
+- My concerns: [Persistent SpO2 dips to 88% with ambulation, family anxious about discharge]
+</div>
+
+<h2>Step-by-step: building your prep sheet</h2>
+<ol>
+  <li><strong>Paste the master prompt</strong>
+  Start a new chat, paste the prompt, fill in your patient's fake details. Press Enter.</li>
+  <li><strong>Review the output</strong>
+  Check: all your entered data appears correctly, [VERIFY] flags on every med, lab, and value, no invented clinical recommendations, your "Questions for the team" section is populated.</li>
+  <li><strong>Verify against the chart</strong>
+  Open the chart side-by-side with the AI output. For every [VERIFY] flag: confirm medication names, doses, routes, and times match the MAR; confirm lab values match the most recent results; confirm vitals match the flowsheet; confirm code status and isolation match the order set.</li>
+  <li><strong>Add your nursing perspective</strong>
+  The AI doesn't know what you observed at the bedside. Add: "Patient refused ambulation x2 this shift — states SOB", "Family present, requesting discharge teaching today", "Skin check: Stage 1 sacral pressure injury, turning q2h documented".</li>
+  <li><strong>Print or save</strong>
+  Print the final sheet (one page, landscape works well) or save to your phone/tablet. Keep it with you during rounds.</li>
+</ol>
+
+<h2>Printable rounds prep template</h2>
+<div class="prompt-box">
+### Rounds Prep Sheet — [Date] [Unit]
+
+**Patient:** [Label] | **Age:** [__] | **Day of stay:** [__]  
+**Admission:** _________________________________________________  
+**Code:** [Full / DNR / DNI] | **Isolation:** [None / Contact / Droplet / Airborne]  
+
+---
+
+#### Vitals (24h trend)
+<table>
+  <tr><th>Time</th><th>Temp</th><th>HR</th><th>RR</th><th>SpO2 / O2</th><th>BP</th></tr>
+  <tr><td>0600</td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>1200</td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>1800</td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>0000</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+#### Key Labs (most recent)
+<table>
+  <tr><th>Lab</th><th>Value</th><th>Trend</th><th>Reference</th></tr>
+  <tr><td>WBC</td><td></td><td></td><td></td></tr>
+  <tr><td>BMP</td><td></td><td></td><td></td></tr>
+  <tr><td>BNP</td><td></td><td></td><td></td></tr>
+  <tr><td>Other</td><td></td><td></td><td></td></tr>
+</table>
+
+#### Imaging (pending / recent)
+_______________________________________________________________
+
+#### Active Medications (changes bolded)
+_______________________________________________________________  
+_______________________________________________________________
+
+#### Lines / Devices / Tubes
+_______________________________________________________________
+
+---
+
+#### MY TOP 3 CONCERNS / QUESTIONS FOR THE TEAM
+1. ___________________________________________________________  
+2. ___________________________________________________________  
+3. ___________________________________________________________
+
+---
+
+**Prepared by:** ________________________ **Time:** ___________  
+**Reviewed with team:** __________________ **Time:** ___________
+</div>
+
+<h2>Using AI during rounds (live)</h2>
+<p>Some nurses keep AI open on a phone during rounds for quick lookups. If you do this:</p>
+<ul>
+  <li>Never speak patient identifiers aloud near the device</li>
+  <li>Use generic labels: "my COPD patient on 3L NC"</li>
+  <li>Ask AI: "Summarize GOLD 2023 COPD exacerbation discharge criteria in 3 bullets"</li>
+  <li><strong>Always verify</strong> the summary against your facility's protocol or a trusted reference (UpToDate, Lexicomp, facility order sets)</li>
+  <li>Close the app when rounds end</li>
+</ul>
+
+<h2>Adapting for your unit</h2>
+<p>ICU rounds may need pressor doses, vent settings, CRRT parameters. Med-surg may need fall risk, skin, discharge barriers. NICU may need weights, feeds, respiratory support. Take the template above and add the fields your unit uses. Ask your charge nurse or educator what the rounding physicians expect from nursing.</p>
+
+<footer style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd; color: #666; font-size: 0.9rem;">
+  &copy; 2026 Asdale Dynamics, LLC. Education-only aid for nurses. MIT Licensed.
+</footer>
+
+</body>
+</html>

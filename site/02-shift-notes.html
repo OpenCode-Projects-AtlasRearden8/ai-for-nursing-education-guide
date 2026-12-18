@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI for Nurses — Shift Notes & SBAR Handoffs | Asdale Dynamics, LLC</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { margin-top: 0; font-size: 1.75rem; }
+  h2 { margin-top: 2rem; font-size: 1.25rem; }
+  disclaimer { background: #fff3cd; border-left: 5px solid #ffc107; padding: 1rem; margin: 1rem 0; border-radius: 4px; font-size: 0.9rem; color: #856404; }
+  a { color: #0d47a1; text-decoration: underline; }
+  a:hover { color: #0b3a88; }
+  .back-link { display: inline-block; margin-bottom: 1rem; }
+  .nav-links a { margin-right: 1rem; color: #666; text-decoration: none; }
+  .nav-links a:hover { color: #0d47a1; }
+  .prompt-box { background: #f8f9fa; border: 1px solid #e2e6ea; padding: 1rem; border-radius: 6px; margin: 1rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  th, td { padding: 0.5rem 0.75rem; border: 1px solid #ddd; }
+  th { background: #f5f5f5; }
+</style>
+</head>
+<body>
+
+<nav class="nav-links">
+  <a href="index.html">Home</a>
+  <a href="01-getting-started.html">Getting Started</a>
+  <a href="02-shift-notes.html">Shift Notes</a>
+  <a href="03-patient-teaching.html">Patient Teaching</a>
+  <a href="04-rounds-prep.html">Rounds Prep</a>
+  <a href="05-protocol-review.html">Protocol Review</a>
+  <a href="templates.html">Templates</a>
+</nav>
+
+<h1>Shift Notes and SBAR Handoffs</h1>
+
+<div class="disclaimer">
+  <strong>Education only &mdash; not medical advice.</strong> AI tools can make mistakes. Never enter real patient names, birthdates, medical record numbers, or other identifying information into any AI tool. Verify every medication, dose, lab value, and clinical step against your facility's MAR, chart, and protocols. You are responsible for all documentation and patient-care decisions.
+</div>
+
+<h2>Why SBAR works</h2>
+<p>SBAR gives every handoff the same structure. The oncoming nurse knows exactly where to find the critical information. Most facilities already use SBAR or something like it. AI helps you fill in the sections quickly without staring at a blank screen.</p>
+
+<h2>The master prompt for shift notes</h2>
+<div class="prompt-box">
+You are helping a registered nurse draft a shift note and SBAR handoff.
+Rules:
+- Never give medical advice.
+- Use plain English, short sentences, active voice.
+- Follow SBAR format: Situation, Background, Assessment, Recommendation.
+- Flag any medication names, doses, or clinical decisions with [VERIFY: check against MAR and facility protocol].
+- Remind me to remove all patient identifiers before saving.
+- Output a clean template I can fill in, then a filled example using my details below.
+
+Patient details (all fake):
+- Label: [Patient A]
+- Age: [68]
+- Admission reason: [COPD exacerbation]
+- Code status: [Full code]
+- Key events this shift: [New O2 requirement 3L NC, started IV antibiotics 0800, family meeting 1400]
+- Pending: [Chest X-ray result, discharge planning]
+- My shift: [0700-1930, Day 3 of admission]
+</div>
+
+<h2>Step-by-step example</h2>
+<ol>
+  <li><strong>Paste the master prompt</strong>
+  Open your AI tool, start a new chat, paste the prompt above, and fill in your patient's fake details. Press Enter.</li>
+  <li><strong>Review the draft</strong>
+  Read the AI's filled example carefully. Look for: medication names and doses flagged with [VERIFY], any clinical judgment language like "patient is stable" (change to objective findings), missing information you know but forgot to include.</li>
+  <li><strong>Edit and verify</strong>
+  Open the output in your notes app or print it. Make these edits: replace [VERIFY] flags with confirmed information from the MAR, add exact times, vital signs, and I&O numbers, remove any AI-generated assumptions, confirm code status, allergies, and isolation precautions match the chart.</li>
+  <li><strong>Final handoff</strong>
+  Read your edited note aloud to yourself. Does it tell the oncoming nurse exactly what happened, what to watch, and what to do next? If yes, use it for handoff. If not, add the missing pieces.</li>
+</ol>
+
+<h2>Printable SBAR template</h2>
+<div class="prompt-box">
+### SBAR Shift Handoff — [Date] [Shift: Day / Night / Eve]
+
+**Patient:** [Label, e.g., Patient A]  
+**Age / Sex:** [68 / M]  
+**Room / Bed:** [312 / A]  
+**Code Status:** [Full / DNR / DNI]  
+**Allergies:** [NKDA / List]  
+**Isolation:** [None / Contact / Droplet / Airborne]  
+
+---
+
+#### SITUATION (one sentence)
+**Current concern:** _______________________________________________  
+**Why I'm calling / handing off:** ___________________________________  
+
+#### BACKGROUND (relevant history)
+**Admission diagnosis:** ___________________________________________  
+**Key events this shift:** __________________________________________  
+**Med changes (verify on MAR):** ___________________________________  
+**Procedures / consults:** _________________________________________  
+
+#### ASSESSMENT (what I think is going on)
+**Vitals trend:** _________________________________________________  
+**Labs / imaging pending:** _______________________________________  
+**My clinical impression:** _________________________________________  
+
+#### RECOMMENDATION (what needs to happen next)
+**Priority tasks for oncoming shift:** _______________________________  
+**Call provider if:** ______________________________________________  
+**Discharge / transfer plans:** _____________________________________  
+
+---
+
+**Nurse signing out:** ________________________ **Time:** ___________  
+**Nurse receiving:** __________________________ **Time:** ___________
+</div>
+
+<h2>Common mistakes to avoid</h2>
+<table>
+  <tr><th>Mistake</th><th>Fix</th></tr>
+  <tr><td>Pasting real MRN or name</td><td>Use "Patient A" or "Mr. Smith"</td></tr>
+  <tr><td>Letting AI guess a dose</td><td>Flag with [VERIFY], check MAR yourself</td></tr>
+  <tr><td>Writing "patient stable"</td><td>Write "VS 0800: BP 128/76, HR 88, RR 16, SpO2 94% RA"</td></tr>
+  <tr><td>Skipping the read-back</td><td>Read your note aloud before handoff</td></tr>
+</table>
+
+<h2>Using AI for end-of-shift summary</h2>
+<p>Summarize your shift in 4-5 bullet points for personal reference with this prompt:</p>
+<div class="prompt-box">
+Summarize my shift in 4-5 bullet points for my personal reference.
+Patient: [Patient A], 68, COPD exacerbation, Day 3.
+Events: New O2 3L NC, IV antibiotics started 0800, family meeting 1400.
+Pending: CXR result, discharge planning.
+My shift: 0700-1930.
+No medical advice. Plain English. Flag meds with [VERIFY].
+</div>
+<p>Paste the output into your personal notebook. It helps you debrief mentally and catch anything you forgot to chart.</p>
+
+<footer style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd; color: #666; font-size: 0.9rem;">
+  &copy; 2026 Asdale Dynamics, LLC. Education-only aid for nurses. MIT Licensed.
+</footer>
+
+</body>
+</html>

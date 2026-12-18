@@ -1,0 +1,9 @@
+{
+  "name": "ai-for-nursing-education-guide",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Beginner AI guide for nurses - Markdown docs + static HTML site",
+  "scripts": {
+    "test": "node test/run-tests.js"
+  }
+}

@@ -1,0 +1,6 @@
+Problem: Nurses spend 2+ hours per shift on documentation and prep work (shift notes, patient teaching materials, rounds prep, protocol review) that could be streamlined with AI, but existing AI guides are either too technical, focused on coding, or give medical advice they shouldn't.
+Who: Registered nurses and nursing students who are beginners with AI tools (ChatGPT, Claude, local LLMs) and want practical, education-only help with their daily paperwork and prep workflows.
+Today: They cope by copying templates from colleagues, handwriting notes then retyping, or using generic note apps — wasting time, risking errors, and missing teaching opportunities. No guide exists that walks them through AI for these specific nursing tasks in plain English without medical advice.
+Alternatives: 1) General "AI for healthcare" courses — too academic, often include clinical decision support (crosses into medical advice), not focused on daily paperwork. 2) Generic prompt engineering guides — don't address nursing-specific workflows like SBAR shift notes, teach-back patient education, or rounding checklists.
+Why this wins: Purpose-built for nurses' actual shift workflow (notes, teaching, rounds, protocols), education-only with clear disclaimers, plain English with printable templates, works with free tools (ChatGPT, Claude, local LLMs), no coding required.
+VERDICT: BUILD

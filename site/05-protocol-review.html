@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI for Nurses — Reviewing Protocols | Asdale Dynamics, LLC</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { margin-top: 0; font-size: 1.75rem; }
+  h2 { margin-top: 2rem; font-size: 1.25rem; }
+  disclaimer { background: #fff3cd; border-left: 5px solid #ffc107; padding: 1rem; margin: 1rem 0; border-radius: 4px; font-size: 0.9rem; color: #856404; }
+  a { color: #0d47a1; text-decoration: underline; }
+  a:hover { color: #0b3a88; }
+  .nav-links a { margin-right: 1rem; color: #666; text-decoration: none; }
+  .nav-links a:hover { color: #0d47a1; }
+  .prompt-box { background: #f8f9fa; border: 1px solid #e2e6ea; padding: 1rem; border-radius: 6px; margin: 1rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  th, td { padding: 0.5rem 0.75rem; border: 1px solid #ddd; }
+  th { background: #f5f5f5; }
+</style>
+</head>
+<body>
+
+<nav class="nav-links">
+  <a href="index.html">Home</a>
+  <a href="01-getting-started.html">Getting Started</a>
+  <a href="02-shift-notes.html">Shift Notes</a>
+  <a href="03-patient-teaching.html">Patient Teaching</a>
+  <a href="04-rounds-prep.html">Rounds Prep</a>
+  <a href="05-protocol-review.html">Protocol Review</a>
+  <a href="templates.html">Templates</a>
+</nav>
+
+<h1>Reviewing Protocols with AI</h1>
+
+<div class="disclaimer">
+  <strong>Education only &mdash; not medical advice.</strong> AI tools can make mistakes. Never enter real patient names, birthdates, medical record numbers, or other identifying information into any AI tool. Verify every medication, dose, lab value, and clinical step against your facility's MAR, chart, and protocols. You are responsible for all documentation and patient-care decisions.
+</div>
+
+<h2>What AI can and cannot do with protocols</h2>
+<p><strong>AI can:</strong> Summarize long sections in plain language, generate a step-by-step checklist from a protocol, find where a topic appears in a long document, translate complex wording into simpler sentences.</p>
+<p><strong>AI cannot:</strong> Replace your facility's official protocol, tell you what to do for your specific patient, verify that its summary is complete or accurate, access your intranet or locked policy database.</p>
+<p><strong>You must read the original protocol</strong> and confirm the AI summary matches before acting.</p>
+
+<h2>The master prompt for protocol review</h2>
+<div class="prompt-box">
+You are helping a registered nurse review a facility protocol.
+Rules:
+- Education only, no medical advice.
+- The user will paste protocol text. Do not invent any protocol content.
+- Summarize only what is in the pasted text.
+- Quote exact steps where possible; do not paraphrase medication doses unless they appear in the text.
+- Flag anything that sounds like a medication dose, timing, or clinical decision with [VERIFY against original protocol].
+- Output: (1) plain-language summary, (2) step-by-step checklist, (3) "things to double-check in original."
+- Add disclaimer: "This summary is not the official protocol. Always refer to the current facility policy."
+
+Protocol text: [paste protocol text here — redact any patient identifiers]
+
+My question: [e.g., "What are the wound dressing change steps for this protocol?"]
+</div>
+
+<h2>Step-by-step: reviewing a protocol</h2>
+<ol>
+  <li><strong>Get the protocol text</strong>
+  Open your facility's policy database. Copy the section you need into a document. Redact any patient identifiers if present.</li>
+  <li><strong>Paste into AI with the master prompt</strong>
+  Start a new AI chat. Paste the master prompt, then paste the protocol text in place of <code>[paste protocol text here]</code>. Add your specific question at the bottom. Press Enter.</li>
+  <li><strong>Read the summary</strong>
+  The AI returns three parts: (1) plain-language summary, (2) step-by-step checklist, (3) things to double-check. Read all three carefully.</li>
+  <li><strong>Verify against the original</strong>
+  Open the original protocol side-by-side with the AI output. For every [VERIFY] flag: read the exact sentence in the original protocol; confirm medication names, doses, routes, frequencies match exactly; confirm time intervals match; confirm the step order matches. <strong>If anything differs, trust the original protocol, not the AI.</strong></li>
+  <li><strong>Create your quick-reference</strong>
+  If the summary is accurate, copy the step-by-step checklist into your notes app or print it. Use it as a memory aid during your shift, not as a substitute for reading the full protocol when in doubt.</li>
+</ol>
+
+<h2>Printable protocol review template</h2>
+<div class="prompt-box">
+### Protocol Review Quick-Reference — [Date]
+
+**Protocol name:** _______________________________________________  
+**Protocol version / date:** _____________________________________  
+**Source:** ___________________________________________________  
+**Nurse reviewing:** __________________ **Time:** __________  
+
+---
+
+**Plain-language summary (what this protocol is about):**  
+_______________________________________________________________  
+_______________________________________________________________  
+_______________________________________________________________
+
+---
+
+**Step-by-step checklist:**
+1. ___________________________________________________________ [VERIFY? Y/N]
+2. ___________________________________________________________ [VERIFY? Y/N]
+3. ___________________________________________________________ [VERIFY? Y/N]
+4. ___________________________________________________________ [VERIFY? Y/N]
+5. ___________________________________________________________ [VERIFY? Y/N]
+
+---
+
+**Medication / dose / timing flags to re-check in original:**
+_______________________________________________________________  
+_______________________________________________________________
+
+**Discrepancies found between AI summary and original protocol:**
+_______________________________________________________________  
+_______________________________________________________________
+
+**Final sign-off:** I have read the original protocol and confirmed this summary matches.
+
+**Signature:** ________________________ **Date:** __________
+</div>
+
+<h2>Example: wound care protocol</h2>
+<p>Suppose your facility has a 12-page wound care protocol. You want the dressing change steps for a Stage 2 sacral pressure injury.</p>
+<p><strong>Your AI prompt:</strong></p>
+<div class="prompt-box">
+Protocol text: [paste wound care protocol section here]
+My question: "What are the exact dressing change steps for a Stage 2 sacral pressure injury?"
+</div>
+<p><strong>AI output might give you:</strong></p>
+<ol>
+  <li>Perform hand hygiene and don gloves.</li>
+  <li>Remove old dressing; assess wound bed.</li>
+  <li>Measure wound (length, width, depth).</li>
+  <li>Cleanse with normal saline.</li>
+  <li>Apply hydrocolloid dressing.</li>
+  <li>Document in wound assessment flow sheet.</li>
+</ol>
+<p><strong>You verify:</strong></p>
+<ul>
+  <li>Step 4: Does your facility say normal saline or wound cleanser? Check original.</li>
+  <li>Step 5: Is hydrocolloid correct for Stage 2, or does your facility prefer foam? Check original.</li>
+</ul>
+<p><strong>Result:</strong> You have a clean checklist you can follow, but every step came from your facility's actual protocol.</p>
+
+<h2>Common protocol mistakes</h2>
+<table>
+  <tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr>
+  <tr><td>Trusting AI summary without reading original</td><td>Miss a contraindication or updated step</td><td>Always open the original</td></tr>
+  <tr><td>Letting AI invent a dose</td><td>Medication error risk</td><td>Flag [VERIFY], check MAR + protocol</td></tr>
+  <tr><td>Using an old protocol version</td><td>Practice based on outdated guidance</td><td>Check protocol version date before copying</td></tr>
+  <tr><td>Skipping the disclaimer</td><td>Acting on AI as if it's policy</td><td>Keep the education-only disclaimer visible</td></tr>
+</table>
+
+<h2>Where to find protocols</h2>
+<p>Most facilities store policies on an intranet, policy management system (e.g., PolicyTech, MCN), or shared drive. Ask your educator or unit secretary where the current protocol library lives. Bookmark it. Know how to search it before you need it urgently.</p>
+
+<footer style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd; color: #666; font-size: 0.9rem;">
+  &copy; 2026 Asdale Dynamics, LLC. Education-only aid for nurses. MIT Licensed.
+</footer>
+
+</body>
+</html>
