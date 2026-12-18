@@ -11,13 +11,13 @@ A substantive beginner manual for nurses on using AI tools for everyday paperwor
 | `docs/01-getting-started.md` | Choosing free AI tools, first conversation, safety rules, sample day |
 | `docs/02-shift-notes.md` | SBAR handoff prompts, printable template, common mistakes |
 | `docs/03-patient-teaching.md` | Plain-language handouts at 6th-grade level, teach-back, Spanish-friendly version |
-| `docs/04-rounds-prep.md` | One-page prep sheet with vitals/labs/meds, live-rounds tips |
-| `docs/05-protocol-review.md` | Protocol summarization prompts, verification checklist |
-| `docs/templates.md` | All 6 printable templates + AI safety checklist in one file |
-| `site/index.html` | Home page with navigation to all sections |
+| `docs/04-rounds-prep.md` | One-page prep sheet with vitals, labs, meds, live-rounds tips |
+| `docs/05-protocol-review.md` | Protocol summarization prompts, verification checklist against original |
+| `docs/templates.md` | All 6 printable templates + AI safety checklist in one place |
+| `site/index.html` | Home page with navigation to all 6 guide sections |
 | `site/01-getting-started.html` through `site/05-protocol-review.html` | HTML versions of each doc section |
-| `site/templates.html` | Printable templates page |
-| `README.md` | Usage section with copy-paste commands, credit to Asdale Dynamics, LLC |
+| `site/templates.html` | Printable templates page with print instructions |
+| `README.md` | Usage section with copy-paste launch commands, credit to Asdale Dynamics, LLC |
 | `LICENSE` | MIT License with exact copyright: `Copyright (c) 2026 Asdale Dynamics, LLC` |
 | `package.json` | Node.js project with `npm test` script |
 | `test/run-tests.js` | 30 automated tests (offline, Node.js built-in test runner) |
@@ -26,20 +26,22 @@ A substantive beginner manual for nurses on using AI tools for everyday paperwor
 
 | File | Words |
 |------|-------|
-| 01-getting-started.md | ~850 |
-| 02-shift-notes.md | ~850 |
-| 03-patient-teaching.md | ~900 |
-| 04-rounds-prep.md | ~850 |
-| 05-protocol-review.md | ~850 |
-| templates.md | ~750 |
-| **Total** | **~5,050** |
+| 01-getting-started.md | 737 |
+| 02-shift-notes.md | 805 |
+| 03-patient-teaching.md | 844 |
+| 04-rounds-prep.md | 855 |
+| 05-protocol-review.md | 920 |
+| templates.md | 1,040 |
+| **Total** | **5,201** |
 
 All 6 docs exceed 300 words each; combined total exceeds 3,000 words.
+
+---
 
 ## How to run
 
 ```bash
-# Open static site in browser
+# Open static site in browser (no install needed)
 open site/index.html
 
 # Or serve locally
@@ -49,6 +51,8 @@ python3 -m http.server 8000 --directory site
 # Run automated tests
 npm test
 ```
+
+---
 
 ## Verification results
 
@@ -92,11 +96,13 @@ All quality gate requirements met:
 - ✅ README has Usage section with copy-paste commands
 - ✅ Automated tests pass offline (`npm test` / `node --test`)
 - ✅ No stubs, TODOs, or placeholder content anywhere
-- ✅ 6 real docs, 5,050+ combined words, working local links
+- ✅ 6 real docs, 5,201+ combined words, working local links
 - ✅ MIT LICENSE with exact copyright line
 - ✅ Asdale Dynamics, LLC credited in README
 - ✅ No .github/workflows files
 - ✅ No secrets, API keys, or personal data
+
+---
 
 ## Known gaps
 
@@ -106,7 +112,9 @@ All quality gate requirements met:
 4. **No CI/CD** — No GitHub Actions or deployment pipeline (not required per spec).
 5. **Facility-specific protocols** — Examples use generic clinical scenarios; nurses must substitute their facility's actual protocols.
 
-## Files ready for commit
+---
+
+## Files in the repository
 
 ```
 docs/
@@ -132,3 +140,21 @@ package.json
 STATUS.md
 idea.md
 ```
+
+---
+
+## Quality gate checklist
+
+- [x] README.md has Usage section with copy-paste commands
+- [x] Code projects have automated tests that pass offline (`npm test`)
+- [x] No stubs, TODOs, or placeholder content
+- [x] Guides have 6 real docs with 5,201+ combined words and working local links
+- [x] MIT LICENSE with exact copyright: `Copyright (c) 2026 Asdale Dynamics, LLC`
+- [x] Asdale Dynamics, LLC credited in README
+- [x] No .github/workflows files
+- [x] No secrets, API keys, or personal data
+- [x] All 30 automated tests pass
+- [x] Combined doc word count >= 3,000
+- [x] Each individual doc >= 300 words
+- [x] All local HTML links resolve to existing files
+- [x] Each HTML page has medical-advice disclaimer
